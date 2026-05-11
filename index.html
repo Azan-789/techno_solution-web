@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pleasant tour</title>
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<link href=" https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+  crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+
+
+
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+    }
+    
+    /* NAVBAR BASE - 80% WIDTH CENTER, TRANSPARENT NO BLUR */
+    .navbar {
+        background: transparent;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1000;
+        width: 120%;
+        margin: 0 auto; /* Center mein le aayega */
+    }
+    
+    .nav-container {
+        max-width: 150%;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 50px;
+        margin-bottom: 70px;
+    }
+    
+    .logo {
+        color: #000 !important; /* Black text by default */
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        align-items: center;
+    }
+    
+    .nav-item {
+        position: relative;
+        padding-bottom: 8px; /* Dropdown gap */
+    }
+    
+    .nav-link {
+         color:white;
+  text-decoration: none;
+  padding: 12px 20px;
+  display: inline-block;  
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin: 0 3px;
+  transition: all 0.3s ease;
+  white-space: nowrap;    
+}
+    
+    
+    /* HOVER PE ORANGE + WHITE TEXT */
+    .nav-link:hover {
+        background: #f97316 !important;
+        color: white !important;
+    }
+    
+    /* DROPDOWN LEVEL 1 - WHITE CONTAINER, BLACK TEXT */
+    .dropdown {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        background: #ffffff !important; /* FIX: White container, no blur */
+        min-width: 220px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        display: none;
+        border-radius: 12px;
+        padding: 8px;
+        border: 1px solid #e5e7eb;
+        z-index: 10000;
+    }
+    
+    /* Desktop pe hover se khulna */
+    @media (min-width: 993px) {
+        .nav-item:hover .dropdown {
+            display: block;
+        }
+    }
+    
+    .dropdown-item {
+        position: relative;
+        list-style: none;
+    }
+    
+    .dropdown-link {
+        color: #000 !important; /* FIX: Black text by default */
+        padding: 10px 15px;
+        display: block;
+        text-decoration: none;
+        cursor: pointer;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        background: transparent;
+    }
+    
+    /* COUNTRY HOVER PE ORANGE BG + WHITE TEXT */
+    .dropdown-link:hover {
+        background: #f97316 !important;
+        color: white !important;
+    }
+    
+    /* DROPDOWN LEVEL 2 - CITIES WHITE CONTAINER */
+    .sub-dropdown {
+        position: absolute;
+        top: 0;
+        left: 105%;
+        background: #ffffff !important; /* FIX: White container, no blur */
+        min-width: 180px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        display: none;
+        border-radius: 12px;
+        padding: 8px;
+        border: 1px solid #e5e7eb;
+        z-index: 10001;
+    }
+    
+    @media (min-width: 993px) {
+        .dropdown-item:hover .sub-dropdown {
+            display: block;
+        }
+    }
+    
+    /* CITY LINKS BLACK + HOVER ORANGE */
+    .sub-dropdown a {
+        color: #000 !important; /* FIX: Black text by default */
+        padding: 10px 15px;
+        display: block;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .sub-dropdown a:hover {
+        background: #f97316 !important;
+        color: white !important;
+    }
+    
+    /* BOOK NOW BUTTON */
+    .book-btn {
+        background: #f97316 !important;
+        color: white !important;
+        padding: 10px 20px !important;
+        border-radius: 8px;
+        margin-left: 10px;
+    }
+    
+    .book-btn:hover {
+        background: #ea580c !important;
+        color: white !important;
+    }
+    
+    /* HAMBURGER - BLACK */
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        background: none;
+        border: none;
+    }
+    
+    .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: #000;
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+    
+    /* ===== MOBILE RESPONSIVE - 100% WIDTH MOBILE PE ===== */
+    @media (max-width: 992px) {
+        .navbar {
+            width: 20%; /* Mobile pe full width */
+            background: transparent;
+            height: 8%;
+            margin-bottom: 80%;
+            justify-content: center;
+            justify-items: center;
+        }
+        
+        .hamburger {
+            display: flex;
+          
+        }
+        
+        .nav-menu {
+          color: black;
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 5;
+            width: 50%;
+            background: white !important;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 15px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            z-index: 9998;
+           bottom: 50;
+        }
+        
+        .nav-menu.active {
+            display: flex;
+        }
+        
+        .nav-item {
+            width: 100%;
+            padding-bottom: 0;
+        }
+        
+        .nav-link {
+            padding: 12px 15px;
+            width: 100%;
+            margin: 3px 0;
+            color: black;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .dropdown {
+            position: static;
+            box-shadow: none;
+            background: #f9f9f9 !important;
+            display: none;
+            width: 100%;
+            border: none;
+            padding: 5px;
+            border-radius: 8px;
+            margin: 5px 0;
+            top: auto;
+        }
+        
+        .dropdown.active {
+            display: block;
+        }
+        
+        .dropdown-link {
+            color: #000 !important;
+            padding: 10px 15px 10px 30px;
+            margin: 2px 0;
+        }
+        
+        .sub-dropdown {
+            position: static;
+            background: #f0f0f0 !important;
+            box-shadow: none;
+            border: none;
+            display: none;
+            padding: 5px;
+            border-radius: 8px;
+            margin: 5px 0;
+        }
+        
+        .sub-dropdown.active {
+            display: block;
+        }
+        
+        .sub-dropdown a {
+            padding: 8px 15px 8px 50px !important;
+            color: #000 !important;
+        }
+        
+        .book-btn {
+            margin: 10px 0;
+            text-align: center;
+            width: calc(100% - 30px);
+        }
+    }
+
+
+
+
+
+
+
+
+  body {
+    position: relative;
+    z-index: 0;
+     background-color: #F5F7FA;
+  background: linear-gradient(to right, #EEF2F7, #F9FAFB);
+
+  }
+
+  /* responsiveness of full page */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero {
+    height: 100vh;
+    min-height: 600px;
+    padding: 20px;
+  }
+
+  .hero-content {
+    top: 45%;
+    left: 5%;
+    max-width: 90%;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 70px);
+    letter-spacing: 3px;
+  }
+
+  .hero h2 {
+    font-size: clamp(18px, 4vw, 30px);
+    margin-top: 80px;
+  }
+
+  .hero p {
+    font-size: clamp(14px, 2.5vw, 18px);
+  }
+
+  .hero-buttons {
+    position: relative;
+    top: auto;
+    left: 5%;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .about {
+    padding: 50px 5%;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .content,
+  .image-box {
+    flex: 1 1 400px;
+  }
+
+  .content h1 {
+    font-size: clamp(24px, 5vw, 40px);
+    text-align: center;
+  }
+
+  .content p {
+    text-align: center;
+  }
+
+  .cards16 {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .card16 {
+    flex: 1 1 120px;
+  }
+
+  .container34 {
+    padding: 40px 5%;
+  }
+
+  .card__container34 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .card__img34 {
+    width: 100%;
+  }
+
+  .cards678 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    justify-content: center;
+  }
+
+  .card678 {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  #panel678 {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  #panel678,
+  .modal-overlay678,
+  .success-modal678 {
+    z-index: 99999 !important;
+    position: fixed;
+  }
+
+  .modal-overlay678 {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+  }
+
+  .modal-box678 {
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+  }
+
+  .row234 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    text-align: center;
+  }
+
+
+
+
+
+
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* navbar resonsive *./
+
+
+/* HERO */
+  .hero {
+    height: 100vh;
+    background: url('./images/home g.jpg') no-repeat center/cover;
+    position: relative;
+    color: #fff;
+  }
+
+  /* ✅ LEFT SIDE DARK OVERLAY ONLY */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(255, 140, 0, 0.2) 100%);
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: absolute;
+    bottom: 450px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-radius: 50px;
+
+    background: transparent;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffd27f;
+  }
+
+  /* NAV LINKS */
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    
+     justify-content: space-around;
+  }
+
+  .nav-links li {
+    position: relative;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: block;
+    transition: 0.3s ease;
+    font-weight: 1500;
+    font-size: 18px;
+
+  }
+
+  /* hover */
+  .nav-links a:hover {
+    background: #ff7b54;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  /* DROPDOWN */
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+    border-radius: 10px;
+    display: none;
+    z-index: 9999;
+    padding: 5px 0;
+    margin-top: 20px;
+  }
+
+  /* SUB DROPDOWN */
+  .sub-dropdown {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    min-width: 160px;
+    border-radius: 10px;
+    display: none;
+    z-index: 9999;
+  }
+
+  /* dropdown links */
+  .dropdown a,
+  .sub-dropdown a {
+    color: #000;
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+  }
+
+  .dropdown a:hover,
+  .sub-dropdown a:hover {
+    background: rgba(242, 242, 242, 0.8);
+  }
+
+  .country-subheading {
+    font-size: 12px;
+    color: #666;
+    padding: 3px 10px 8px 10px;
+    font-weight: 400;
+    display: block;
+  }
+
+  /* HERO CONTENT */
+  .hero-content {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    transform: translateY(-50%);
+    max-width: 600px;
+  }
+
+  .hero h1 {
+    font-size: 72px;
+    margin-bottom: 20px;
+    font-style: italic;
+    letter-spacing: 9px;
+    line-height: 1.2;
+    font-weight: 700;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero h2 {
+    margin-top: 120px;
+    margin-bottom: 15px;
+    font-size: 32px;
+    font-weight: 600;
+    color: #ffd27f;
+    letter-spacing: 3px;
+    font-family: 'Great Vibes', cursive;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero p {
+    font-size: 20px;
+    opacity: 0.95;
+    color: #ffffff;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-weight: 300;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  /* BUTTONS */
+  .hero-buttons {
+    position: absolute;
+    top: 80%;
+    left: 10%;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.4s ease;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background: #ff7b54;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 123, 84, 0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-6px);
+  }
+
+  @media(max-width:768px) {
+    .hero h1 {
+      font-size: 35px;
+    }
+
+    .navbar {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-links {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-content {
+      left: 5%;
+    }
+
+    .hero-buttons {
+      left: 5%;
+      flex-direction: column;
+    }
+  }
+
+  #pleasantlogo {
+    height: 400%;
+    width: 30%;
+  }
+
+
+
+
+
+
+
+
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif
+  }
+
+  body {
+
+    scroll-behavior: smooth;
+  }
+
+  body {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  /* Page fade out */
+  body.fade-out {
+    opacity: 0;
+  }
+
+
+
+
+  /* Search */
+  .search {
+    background: white;
+    padding: 15px;
+    margin: -40px auto 40px;
+    height: 80px;
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .search input {
+    background: white;
+    padding: 15px;
+    margin: -40px auto 40px;
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    border-radius: 10px;
+    border: none;
+
+
+  }
+
+
+  .logo2 {
+    height: 16vh;
+    margin-bottom: 5px;
+
+
+
+  }
+
+  nav h2 {
+    color: wheat;
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    margin-right: 50px;
+    justify-content: space-around;
+
+  }
+
+  .main {
+    margin-left: 100px;
+    margin-top: 70px;
+
+  }
+
+  .h2 {
+    font-size: 50px;
+    color: yellow;
+  }
+
+  .li {
+    color: white;
+    margin-top: 10px;
+
+  }
+
+  .li:hover {
+    cursor: pointer;
+  }
+
+  #input {
+    margin-top: 5px;
+    border-radius: 8px;
+    width: 20vw;
+  }
+
+  .nav-bar {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 50px;
+  }
+
+  .nav-item {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 50px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Dropdown hidden by default */
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 30%;
+    left: 0;
+    background-color: transparent;
+    width: 180px;
+    padding: 10px;
+    list-style: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .dropdown li:hover {
+    background: #d4d4d4;
+  }
+
+  .dropdown li {
+    padding: 10px 15px;
+    cursor: pointer;
+  }
+
+  a {
+    list-style: none;
+  }
+
+  #li {
+    text-decoration: none;
+  }
+
+  */
+
+  /* Show dropdown on hover */
+  .nav-item:hover .dropdown {
+    display: block;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background-color: black;
+  }
+
+  .about {
+    padding: 60px 80px;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  /* Left Content */
+  .content {
+    width: 55%;
+  }
+
+  .content h1 {
+    justify-content: center;
+    margin-left: 60%;
+  }
+
+
+  .logo {
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .highlight {
+    background: #e76f51;
+    color: #000;
+    padding: 5px 10px;
+  }
+
+  p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  /* Cards */
+  .cards16 {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+
+  }
+
+  .card16 {
+    background: #0b1b3a;
+    color: white;
+    padding: 20px;
+    width: 140px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+  }
+
+
+  .card16 p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: white;
+  }
+
+  .card16:hover {
+    transform: translateY(-5px);
+  }
+
+  /* Image */
+  .image-box {
+    width: 40%;
+  }
+
+  .image-box img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    /* Reflection effect */
+    -webkit-box-reflect: below 10px linear-gradient(transparent, rgba(0, 0, 0, 0.2));
+  }
+
+  .home12 {
+    background-image: url(./images/home\ g.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100%;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+  }
+
+  .cards-container123 {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    justify-content: center;
+
+  }
+
+  .card123 {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .card123 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+
+
+
+  .card12345 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+  /* Dark Gradient Overlay */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+        rgba(0, 0, 0, 0.7),
+        rgba(0, 0, 0, 0.1));
+  }
+
+  /* Content */
+  .content123 {
+    position: absolute;
+    bottom: 0;
+    color: white;
+    padding: 12px;
+    width: 100%;
+  }
+
+  .content123 h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .content123 p {
+    margin: 2px 0 10px;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  /* Bottom Row */
+  .bottom123 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .price {
+    font-size: 12px;
+  }
+
+  /* about responsive */
+  .about {
+    padding: 60px 5%;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    /* ✅ IMPORTANT */
+  }
+
+
+  /* LEFT */
+  .content {
+    flex: 1 1 500px;
+  }
+
+  .content p {
+    flex: 1 1 500px;
+    text-align: center;
+  }
+
+  .content h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .cards16 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .card16 {
+    flex: 1 1 120px;
+    background: #0b1b3a;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* RIGHT IMAGE */
+  .image-box {
+    flex: 1 1 400px;
+  }
+
+  .image-box img {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  /* MOBILE */
+  @media(max-width:768px) {
+    .container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .content h1 {
+      font-size: 28px;
+    }
+
+    .cards16 {
+      justify-content: center;
+    }
+  }
+
+  /* Orange Tag Button */
+  .tag {
+    background: orange;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  /* Hover Effect */
+  .card123:hover {
+    transform: scale(1.1);
+    transition: 0.3s;
+  }
+
+  .services123 {
+    margin-left: 40%;
+
+  }
+
+  .services123 h2 span {
+    background-color: #e76f51;
+
+  }
+
+  .services123 h2 {
+    font-size: 40px;
+    margin-top: 5%;
+  }
+
+  #serviceshr {
+    width: 80%;
+    color: black;
+    margin-top: 1%;
+    justify-content: center;
+    margin-left: 10%;
+  }
+
+  /* uae heading*/
+  .UAE {
+    margin-left: 43%;
+  }
+
+  .buttoncards {
+    background-color: transparent;
+    border: none;
+    font-size: 140%;
+    color: blue;
+    justify-content: center;
+    margin-left: 24%;
+    margin-top: 3%;
+    margin-bottom: 2%;
+  }
+
+  /* packages cards*/
+  body {
+    font-family: Arial;
+    margin: 0;
+
+  }
+
+  .title {
+    text-align: center;
+    margin: 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    width: 90%;
+    justify-content: center;
+    margin-left: 5%;
+  }
+
+  .card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transform: translateY(0);
+    opacity: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+    animation: fadeInUp 0.55s ease forwards;
+  }
+
+  .card:hover {
+    transform: scale(1.05) translateY(-8px);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.18);
+  }
+
+  .card img {
+    width: 100%;
+  }
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card h3 {
+    margin: 10px;
+  }
+
+  .card p {
+    margin: 10px;
+    color: orange;
+  }
+
+  /* PANEL */
+  .panel {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100%;
+    background: white;
+    box-shadow: -3px 0 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    transition: 0.4s;
+    z-index: 1000;
+  }
+
+  .panel.active {
+    right: 0;
+  }
+
+  .panel input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+   
+  }
+
+  .panel button {
+    width: 100%;
+    padding: 12px;
+    background:black;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+
+  .close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .services123 {
+    color: black;
+    margin-top: 4%;
+  }
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    .panel {
+      width: 100%;
+    }
+  }
+
+  #desigantionsa {
+    text-decoration: none;
+    color: black;
+    margin-left: 80%;
+    font-size: larger
+  }
+
+  /* destinatns cards*/
+
+  @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap");
+
+  :root {
+    --first-color: hsl(82, 60%, 28%);
+    --title-color: hsl(0, 0%, 15%);
+    --text-color: hsl(0, 0%, 35%);
+    --body-color: hsl(0, 0%, 95%);
+    --container-color: hsl(0, 0%, 100%);
+    --body-font: "Poppins", sans-serif;
+    --h2-font-size: 1.25rem;
+    --small-font-size: .813rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  body {
+    font-family: var(--body-font);
+    background-color: var(--body-color);
+  }
+
+  /* ✅ HEADING */
+  .heading {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 28px;
+    color: var(--title-color);
+  }
+
+  /* ✅ FIXED CONTAINER */
+  .container34 {
+    display: grid;
+    place-items: start center;
+    /* 👈 top par le aya */
+    margin-inline: 1.5rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
+    /* ❌ height remove kar di */
+  }
+
+  .card__container34 {
+    display: grid;
+    row-gap: 3.5rem;
+  }
+
+  .card__article34 {
+    position: relative;
+    overflow: hidden;
+    background-color: #0f172a;
+    color: black;
+    
+  }
+
+  .card__article34:hover {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background-color: #0f172a;
+
+  }
+
+  .card__img34 {
+    width: 328px;
+    border-radius: 1.5rem;
+  }
+
+  .card__data34 {
+    width: 280px;
+    background-color: var(--container-color);
+    padding: 1.5rem 2rem;
+    box-shadow: 0 8px 24px hsla(0, 0%, 0%, .15);
+    border-radius: 1rem;
+    position: absolute;
+    bottom: -9rem;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    opacity: 0;
+    transition: opacity 1s 1s;
+  }
+
+  /* 🔥 ORIGINAL HOVER ANIMATION (UNCHANGED) */
+  .card__article34:hover .card__data34 {
+    animation: show-data 1s forwards;
+    opacity: 1;
+    transition: opacity .3s;
+  }
+
+  .card__article34:hover {
+    animation: remove-overflow 2s forwards;
+  }
+
+  .card__article34:not(:hover) {
+    animation: show-overflow 2s forwards;
+  }
+
+  .card__article34:not(:hover) .card__data34 {
+    animation: remove-data 1s forwards;
+  }
+
+  @keyframes show-data {
+    50% {
+      transform: translateY(-10rem);
+    }
+
+    100% {
+      transform: translateY(-7rem);
+    }
+  }
+
+  @keyframes remove-overflow {
+    to {
+      overflow: initial;
+    }
+  }
+
+  @keyframes remove-data {
+    0% {
+      transform: translateY(-7rem);
+    }
+
+    50% {
+      transform: translateY(-10rem);
+    }
+
+    100% {
+      transform: translateY(.5rem);
+    }
+  }
+
+  @keyframes show-overflow {
+    0% {
+      overflow: initial;
+      pointer-events: none;
+    }
+
+    50% {
+      overflow: hidden;
+    }
+  }
+
+  /* Responsive */
+  @media screen and (min-width: 768px) {
+    .card__container34 {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1120px) {
+    .card__container34 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card__img34 {
+      width: 348px;
+    }
+
+    .card__data34 {
+      width: 316px;
+    }
+  }
+
+  /* modals */
+
+
+  /* packages cards*/
+  .cards678 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 190px;
+    padding: 20px;
+  }
+
+  .card678 {
+    width: 250px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: 0.3s;
+
+  }
+
+  .card678:hover {
+    transform: scale(1.05);
+  }
+
+  .card678 img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+
+
+  .btn678 {
+    display: inline-block;
+    margin-top: 8px;
+    color: #000;
+    text-decoration: none;
+    font-size: 16px;
+  }
+
+  .btn678:hover {
+    color: blue;
+  }
+
+  /* From Uiverse.io by FColombati */
+  .button {
+    all: unset;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    position: relative;
+    border-radius: 100em;
+    background-color: rgba(0, 0, 0, 0.75);
+    box-shadow:
+      -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+      0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
+  }
+
+  .button::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: calc(100% + 0.3em);
+    height: calc(100% + 0.3em);
+    top: -0.15em;
+    left: -0.15em;
+    border-radius: inherit;
+    background: linear-gradient(-135deg,
+        rgba(5, 5, 5, 0.5),
+        transparent 20%,
+        transparent 100%);
+    filter: blur(0.0125em);
+    opacity: 0.25;
+    mix-blend-mode: multiply;
+  }
+
+  .button .button-outer {
+    position: relative;
+    z-index: 1;
+    border-radius: inherit;
+    transition: box-shadow 300ms ease;
+    will-change: box-shadow;
+    box-shadow:
+      0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+      0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+      0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+  }
+
+  .button:hover .button-outer {
+    box-shadow:
+      0 0 0 0 rgba(5, 5, 5, 1),
+      0 0 0 0 rgba(5, 5, 5, 0.5),
+      0 0 0 0 rgba(5, 5, 5, 0.25);
+  }
+
+  .button-inner {
+    --inset: 0.035em;
+    position: relative;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1em 1.5em;
+    background-image: linear-gradient(135deg,
+        rgba(230, 230, 230, 1),
+        rgba(180, 180, 180, 1));
+    transition:
+      box-shadow 300ms ease,
+      clip-path 250ms ease,
+      background-image 250ms ease,
+      transform 250ms ease;
+    will-change: box-shadow, clip-path, background-image, transform;
+    overflow: clip;
+    clip-path: inset(0 0 0 0 round 100em);
+    box-shadow:
+      /* 1 */
+      0 0 0 0 inset rgba(5, 5, 5, 0.1),
+      /* 2 */
+      -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+      /* 3 */
+      0 0 0 0 inset rgba(5, 5, 5, 0.1),
+      /* 4 */
+      0 0 0.05em 0.2em inset rgba(255, 255, 255, 0.25),
+      /* 5 */
+      0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+      /* 6 */
+      0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+      /* 7 */
+      -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+  }
+
+  .button:hover .button-inner {
+    clip-path: inset(clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em);
+    box-shadow:
+      /* 1 */
+      0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+      /* 2 */
+      -0.025em -0.03em 0.05em 0.025em inset rgba(5, 5, 5, 0.5),
+      /* 3 */
+      0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+      /* 4 */
+      0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15),
+      /* 5 */
+      0 0 0 0 inset rgba(255, 255, 255, 1),
+      /* 6 */
+      0.12em 0.12em 0.12em inset rgba(255, 255, 255, 0.25),
+      /* 7 */
+      -0.075em -0.12em 0.2em 0.1em inset rgba(5, 5, 5, 0.25);
+  }
+
+  .button .button-inner span {
+    position: relative;
+    z-index: 4;
+    font-family: "Inter", sans-serif;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0);
+    background-image: linear-gradient(135deg,
+        rgba(25, 25, 25, 1),
+        rgba(75, 75, 75, 1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: transform 250ms ease;
+    display: block;
+    will-change: transform;
+    text-shadow: rgba(0, 0, 0, 0.1) 0 0 0.1em;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  .button:hover .button-inner span {
+    transform: scale(0.975);
+  }
+
+  .button:active .button-inner {
+    transform: scale(0.975);
+  }
+
+
+  /* PANEL */
+  #panel678 {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100%;
+    background: white;
+    box-shadow: -5px 0 10px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    transition: 0.4s;
+    overflow: auto;
+  }
+
+  #panel678.active {
+    right: 0;
+  }
+
+  #panel678 input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+  }
+
+  #panel678 button {
+    width: 100%;
+    padding: 12px;
+    background: #ff7b54;
+    color: #fff;
+    border: none;
+  }
+
+  .close678 {
+    float: right;
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  /* MODAL */
+  .modal-overlay678 {
+    position: fixed;
+    top: 10%;
+    left: 25%;
+    width: 100%;
+    height: 70vh;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-box678 {
+    width: 50%;
+    height: 80vh;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .close-btn678 {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  @media(max-width:768px) {
+    .modal-box678 {
+      width: 90%;
+      height: 85vh;
+    }
+
+    #panel678 {
+      width: 100%;
+    }
+
+    .cards678 {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+
+
+
+
+  .footer234 {
+    background: #0f172a;
+    color: #fff;
+    padding: 60px 20px 20px;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .container234 {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .row234 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+  }
+
+  .footer-col234 {
+    flex: 1 1 220px;
+  }
+
+  .footer-title234 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    position: relative;
+    color: #ff7b54;
+  }
+
+  .footer-title234::after {
+ 
+    width: 40px;
+    height: 3px;
+    background: #38bdf8;
+    display: block;
+    margin-top: 5px;
+  }
+
+  .footer-text234 {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+
+  .footer-links234 {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-links234 li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links234 a {
+    text-decoration: none;
+    color: #cbd5e1;
+    transition: 0.3s;
+  }
+
+  .footer-links234 a:hover {
+    color: #38bdf8;
+    padding-left: 5px;
+  }
+
+  .social-links234 a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: #1e293b;
+    color: #fff;
+    transition: 0.3s;
+  }
+
+  .social-links234 a:hover {
+    background: #38bdf8;
+    transform: translateY(-5px);
+  }
+
+  .footer-bottom234 {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid #334155;
+    padding-top: 15px;
+    font-size: 14px;
+    background-color: white;
+    color: #0f172a;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  /* ✅ Responsive */
+  @media (max-width: 768px) {
+    .row234 {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .footer-title234::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  /* ====== PAGE LOADER ====== */
+  .page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    cursor: pointer;
+    transition: opacity 0.6s ease-out, visibility 0.6s ease-out;
+  }
+
+  .page-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .loader-content {
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .loader-logo {
+    width: 800px;
+    height: auto;
+    max-width: 300px;
+    margin: 0 auto 18px;
+    display: block;
+    object-fit: contain;
+  }
+
+  .loader-spinner {
+    width: 80px;
+    height: 80px;
+    border: 6px solid rgba(255, 140, 0, 0.2);
+    border-top: 6px solid #ff8c00;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+    margin: 0 auto 30px;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loader-company {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff8c00;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(255, 140, 0, 0.4);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .loader-text {
+    font-size: 18px;
+    color: #ffffff;
+    margin-top: 15px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    animation: fadeInOut 1.5s ease-in-out infinite;
+  }
+
+  .loader-dots {
+    display: inline-block;
+    margin-left: 5px;
+  }
+
+  .loader-dots span {
+    animation: blink 1.4s infinite;
+  }
+
+  .loader-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .loader-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes blink {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      opacity: 1;
+    }
+
+    40% {
+      opacity: 0.3;
+    }
+
+    60% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      text-shadow: 0 0 20px rgba(255, 140, 0, 0.4);
+      transform: scale(1);
+    }
+
+    50% {
+      text-shadow: 0 0 40px rgba(255, 140, 0, 0.8);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInOut {
+
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .loader-company {
+      font-size: 22px;
+    }
+
+    .loader-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(255, 140, 0, 0.2);
+      border-top: 5px solid #ff8c00;
+    }
+
+    .loader-text {
+      font-size: 14px;
+    }
+  }
+
+  .error678 {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .footer234 {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+
+<body>
+  <!-- PAGE LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <img src="./images/pleasant logo.png" alt="Pleasant Tour logo" class="loader-logo">
+      <div class="loader-spinner"></div>
+      <div class="loader-company">Welcome to Pleasant Tour</div>
+      <div class="loader-text">Loading<span class="loader-dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="overlay"></div>
+
+    <!-- NAVBAR -->
+    
+ <nav class="navbar">
+    <div class="nav-container">
+       <img src="./images/pleasant logo.png" id="pleasantlogo">
+        
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <ul class="nav-menu" id="navMenu">
+            <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="#about" class="nav-link">About Us</a></li>
+            
+            <!-- DESTINATIONS DROPDOWN -->
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle">Destinations </a>
+                <ul class="dropdown">
+                    <!-- COUNTRY 1 -->
+                    <li class="dropdown-item">
+                        <a  href="./malaysia/pakistan.html" class="dropdown-link sub-toggle">Pakistan </a>
+                        <ul class="sub-dropdown">
+                            <li><a href="./pakistan/hunza.html" class="dropdown-link">Hunza</a></li>
+                            <li><a href="./pakistan/skardu.html" class="dropdown-link">Skardu</a></li>
+                            <li><a href="./pakistan/muree.html" class="dropdown-link">Murree</a></li>
+                            <li><a href="./pakistan/kashmir.html" class="dropdown-link">Kashmir</a></li>
+                            <li><a href="./pakistan/gilgit.html" class="dropdown-link">GilGit</a></li>
+                            <li><a href="./pakistan/fairymeadows.html" class="dropdown-link">Fairy Meadows</a></li>
+                        </ul>
+                    </li>
+                    <!-- COUNTRY 2 -->
+                    <li class="dropdown-item">
+                        <a  href="./Indexes/UAE.html"class="dropdown-link sub-toggle">UAE </a>
+                        <ul class="sub-dropdown">
+                            <li><a href="./dubai.html" class="dropdown-link">Dubai</a></li>
+                            <li><a href="./abudhabi.html" class="dropdown-link">Abu Dhabi</a></li>
+                            <li><a href="./saudiarab.html" class="dropdown-link">Saudi Arabia</a></li>
+                        </ul>
+                    </li>
+                    <!-- COUNTRY 3 -->
+                    <li class="dropdown-item">
+                        <a  href="./Malaysiamain.html"class="dropdown-link sub-toggle">Malaysia </a>
+                        <ul class="sub-dropdown">
+                            <li><a href="./malaysia/GeorgeTown.html" class="dropdown-link">George Town</a></li>
+                            <li><a href="./malaysia/kuala lumpur.html" class="dropdown-link">Kuala Lumper</a></li>
+                            <li><a href="./malaysia/JohorBahru.html" class="dropdown-link">Johor Bahru</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            
+            <!-- PACKAGES DROPDOWN -->
+            <li class="nav-item">
+                <a  href="#explore" class="nav-link dropdown-toggle">Packages </a>
+                <ul class="dropdown">
+                    <li><a href="#familytour" class="dropdown-link">Honeymoon Package</a></li>
+                    <li><a href="#familytour" class="dropdown-link">Family Package</a></li>
+                </ul>
+            </li>
+             <li class="nav-item"><a href="./indexfaqs.html" class="nav-link">FAQs</a></li>
+            <li class="nav-item"><a href="./contactus.html" class="nav-link">Contact Us</a></li>
+            <li class="nav-item"><a href="./login.html" class="nav-link book-btn">Log IN</a></li>
+        </ul>
+    </div>
+</nav>
+    <!-- HERO CONTENT -->
+    <div class="hero-content">
+      <h2>Discover the World with</h2>
+      <h1>Pleasant Tour</h1>
+      <p>Unforgettable journeys, luxury experiences, and beautiful destinations around the world.
+        discover unforgettable beauty through luxury experiences around the globe.
+        crafted with luxury across the world
+      </p>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="hero-buttons">
+      <a href="#explore"><button class="btn btn-primary">Explore More</button> </a>
+      <a href="./registration.html"><button class="btn btn-secondary">Book Now</button> </a>
+    </div>
+
+  </section>
+
+
+  <hr id="serviceshr">
+  <section class="about" id="about">
+    <div class="container">
+
+      <!-- Left Content -->
+      <div class="content">
+        <h1>
+          <span class="highlight">About</span> us
+        </h1>
+
+        <p>
+          Full Pleasant Tour LLC is your complete vacation solution, situated globally but focused on unforgettable
+          experiences. We are a premier tourism and adventure provider with dedicated professionals offering curated
+          travel experiences to destinations worldwide. Our goal is to provide comprehensive, end-to-end solutions for
+          all your pleasant tours and adventures at competitive prices, ensuring life-changing journeys.
+        </p>
+
+        <p>
+          Our team of expert pleasant vacation planners specializes in creating personalized itineraries based on your
+          travel dreams, interests, and budget. By deep-diving into your desired experiences and accommodation
+          preferences, we tailor unique and memorable tour and adventure experiences that are truly personal.
+        </p>
+
+        <!-- Cards -->
+        <div class="cards16">
+          <div class="card16">
+
+            <p>Customized<br>Solutions</p>
+          </div>
+
+          <div class="card16">
+            
+            <p>Quality &<br>Excellence</p>
+          </div>
+
+          <div class="card16">
+
+            <p>Centric<br>Approach</p>
+          </div>
+
+          <div class="card16">
+
+            <p>Innovation &<br>Adaptability</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="image-box">
+        <img src="./images/about us img.webp" alt="">
+      </div>
+
+    </div>
+  </section>
+  <br>
+  <br>
+  <br>
+  <hr id="serviceshr">
+
+
+  <div class="services123" id="destinations">
+
+    <h1>
+      <span class="highlight">Popular </span> Destinations
+    </h1>
+  </div>
+
+  <div class="container34">
+    <div class="card__container34">
+
+      <a href="./malaysia/pakistan.html">
+        <article class="card__article34">
+          <img src="./pakistan/pakistanimg/pakcad.webp" class="card__img34">
+          <div class="card__data34">
+            <span class="card__description34"> Fairy Meadows, Deosai Plains, Gwadar Beach</span>
+            <h2 class="card__title34">Pakistan Tour</h2>
+          </div>
+        </article>
+      </a>
+
+      <a href="./Malaysiamain.html">
+        <article class="card__article34">
+          <img src="./pakistan/pakistanimg/mlacard2.png" class="card__img34">
+          <div class="card__data34">
+            <span class="card__description34">Batu Caves, Malacca Heritage, Street Food Trails</span>
+            <h2 class="card__title34">Malaysia Tour</h2>
+          </div>
+        </article>
+      </a>
+
+      <a href="./Indexes/UAE.html">
+        <article class="card__article34">
+          <img src="./pakistan/pakistanimg/uaecard.png" class="card__img34">
+          <div class="card__data34">
+            <span class="card__description34"> Burj Khalifa, Palm Jumeirah, Future Museum</span>
+            <h2 class="card__title34">UAE Tour</h2>
+          </div>
+        </article>
+      </a>
+
+    </div>
+  </div>
+  <div class="services123" id="explore">
+
+    <h1>
+      <span class="highlight">Our </span> packages
+    </h1>
+  </div>
+  <div class="cards678">
+
+
+    <div class="card678" data-type="honeymoon" id=" honeymoon" >
+      <img src="./images/honeymoon.jpg">
+      <h3>Honeymoon tour</h3>
+      <p>70000 / Person</p>
+
+      <p><strong>Luxary Duabi Tour </strong><br> 4Days-3Nights</p>
+
+      <br><br>
+      <button class="button">
+        <div class="button-outer">
+          <div class="button-inner">
+            <span>Book Now</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="card678" data-type="family" id="familytour">
+      <img src="./images/family.jpg">
+      <h3>Family Tour</h3>
+      <p>50000 / Person</p>
+      <p><strong>Luxary Turkey Tour </strong><br> 4Days-3Nights</p>
+      <br>
+      <button class="button">
+        <div class="button-outer">
+          <div class="button-inner">
+            <span>Book Now</span>
+          </div>
+        </div>
+      </button>
+    </div>
+
+
+
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel678">
+    <span class="close678">×</span>
+
+    <h2 id="tourName678"></h2>
+    <p>Price: <span id="price678"></span></p>
+
+    <label>Members</label>
+    <input type="number" id="persons678" value="2" min="1">
+    <small class="error678" id="personError678"></small>
+
+    <h3>Total: <span id="total678"></span></h3>
+
+    <input type="text" id="name678" placeholder="Full Name">
+    <small class="error678" id="nameError678"></small>
+
+    <input type="text" id="cnic678" placeholder="CNIC">
+    <small class="error678" id="cnicError678"></small>
+
+    <input type="text" id="contact678" placeholder="Contact">
+    <small class="error678" id="contactError678"></small>
+
+    <input type="text" id="card678" placeholder="Debit Card Number">
+    <small class="error678" id="cardError678"></small>
+
+    <button id="bookBtn678">Book Now</button>
+  </div>
+
+  <footer class="footer234">
+    <div class="container234">
+
+      <div class="row234">
+
+        <!-- About -->
+        <div class="footer-col234">
+          <h4 class="footer-title234">Pleasant Tour</h4>
+          <p class="footer-text234">
+            Explore the beauty of northern areas with us. We provide the best tour packages with comfort and style.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div class="footer-col234">
+          <h4 class="footer-title234">Quick Links</h4>
+          <ul class="footer-links234">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#destinations">Destintions</a></li>
+            <li><a href="#explore">Packages</a></li>
+            <li><a href="./contactus.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col234">
+          <h4 class="footer-title234">Services</h4>
+          <ul class="footer-links234">
+            <li><a href="#"> Transportation</a></li>
+            <li><a href="#">Hotel Booking</a></li>
+            <li><a href="#">Guided Tours</a></li>
+            <li><a href="#">Visa Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Social -->
+        <div class="footer-col234">
+          <h4 class="footer-title234">Follow Us</h4>
+          <div class="social-links234">
+            <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+            <a href="https://web.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom234">
+        <p>© 2026 Pleasant Tour | All Rights Reserved</p>
+      </div>
+
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let price = 0;
+    let packageType = "";
+
+    /* CARD CLICK */
+    $(document).on("click", ".card678", function (e) {
+
+      if ($(e.target).hasClass("btn678")) return;
+
+      let name = $(this).find("h3").text();
+      let p = $(this).find("p").text().match(/\d+/)[0];
+
+      price = parseInt(p);
+      packageType = $(this).data("type");
+
+      $("#panel678").addClass("active");
+      $("#tourName678").text(name);
+      $("#price678").text(price);
+
+      if (packageType === "honeymoon") {
+        $("#persons678").val(2);
+      } else {
+        $("#persons678").val(1);
+      }
+
+      calc();
+    });
+
+    /* CLOSE PANEL */
+    $(".close678").click(function () {
+      $("#panel678").removeClass("active");
+    });
+
+    /* PERSON CONTROL */
+    $("#persons678").on("input", function () {
+
+      let val = parseInt($(this).val());
+
+      if (packageType === "honeymoon") {
+        if (val % 2 !== 0) {
+          val = val + 1;
+          $(this).val(val);
+          $("#personError678").text("Only couples allowed (2,4,6...)");
+        } else {
+          $("#personError678").text("");
+        }
+      }
+
+      calc();
+    });
+
+    /* TOTAL */
+    function calc() {
+      let persons = $("#persons678").val();
+      $("#total678").text(persons * price);
+    }
+
+    /* VALIDATION */
+    $("#bookBtn678").click(function () {
+
+      let valid = true;
+      $(".error678").text("");
+
+      let name = $("#name678").val();
+      let cnic = $("#cnic678").val();
+      let contact = $("#contact678").val();
+      let card = $("#card678").val();
+
+      if (name === "") {
+        $("#nameError678").text("Name is required");
+        valid = false;
+      }
+
+      if (!/^[0-9]{5}-[0-9]{7}-[0-9]{1}$/.test(cnic)) {
+        $("#cnicError678").text("Invalid CNIC format");
+        valid = false;
+      }
+
+      if (contact.length < 10) {
+        $("#contactError678").text("Enter valid contact");
+        valid = false;
+      }
+
+      if (!/^[0-9]{16}$/.test(card)) {
+        $("#cardError678").text("Card must be 16 digits");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      if (packageType === "honeymoon") {
+        alert("🎉 Congratulations! You have registered for Honeymoon Trip.");
+      } else {
+        alert("🎉 Booking completed successfully.");
+      }
+
+      $("#panel678").removeClass("active");
+    });
+  </script>
+
+
+
+  <script>
+
+    $('.destinations').hover(
+      function () { $(this).children('.dropdown').stop(true, true).fadeIn(200); },
+      function () { $(this).children('.dropdown').stop(true, true).fadeOut(200); }
+    );
+
+    $('.has-sub').hover(
+      function () { $(this).children('.sub-dropdown').stop(true, true).fadeIn(200); },
+      function () { $(this).children('.sub-dropdown').stop(true, true).fadeOut(200); }
+    );
+
+    $('.packages').hover(
+      function () { $(this).children('.dropdown').stop(true, true).fadeIn(200); },
+      function () { $(this).children('.dropdown').stop(true, true).fadeOut(200); }
+    );
+
+  </script>
+
+
+
+
+
+
+  <script>
+    window.addEventListener("load", () => {
+      document.body.style.opacity = "1";
+    });
+  </script>
+
+  <script>
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const target = this.getAttribute('href');
+
+        // Ignore if it's external or anchor link
+        if (target.startsWith('#') || target.startsWith('http')) return;
+
+        e.preventDefault();
+
+        document.body.classList.add('fade-out');
+
+        setTimeout(() => {
+          window.location.href = target;
+        }, 500); // same as CSS duration
+      });
+    });
+  </script>
+  <script>
+$(document).ready(function(){
+    
+    // 1. HAMBURGER TOGGLE
+    $('#hamburger').click(function(){
+        $('#navMenu').toggleClass('active');
+    });
+    
+    // 2. MOBILE DROPDOWN TOGGLE - Level 1
+    $('.dropdown-toggle').click(function(e){
+        if ($(window).width() <= 992) {
+            e.preventDefault();
+            let dropdown = $(this).next('.dropdown');
+            
+            // Baaki sab dropdown band kar do
+            $('.dropdown').not(dropdown).removeClass('active');
+            dropdown.toggleClass('active');
+        }
+    });
+    
+    // 3. MOBILE SUB-DROPDOWN TOGGLE - Level 2 Cities
+    $('.sub-toggle').click(function(e){
+        if ($(window).width() <= 992) {
+            e.preventDefault();
+            let subDropdown = $(this).next('.sub-dropdown');
+            
+            // Baaki sub-dropdown band kar do
+            $('.sub-dropdown').not(subDropdown).removeClass('active');
+            subDropdown.toggleClass('active');
+        }
+    });
+    
+    // 4. Desktop pe resize ho to mobile wala band kar do
+    $(window).resize(function(){
+        if ($(window).width() > 992) {
+            $('#navMenu').removeClass('active');
+            $('.dropdown, .sub-dropdown').removeClass('active');
+        }
+    });
+    
+});
+</script>
+  <script>
+    let basePrice = 0;
+
+    $(".card").click(function () {
+      let name = $(this).data("name");
+      let price = $(this).data("price");
+
+      $("#tourName").text(name);
+      $("#price").text(price);
+
+      basePrice = price;
+
+      $("#panel").addClass("active");
+
+      calculate();
+    });
+
+    $(".close").click(function () {
+      $("#panel").removeClass("active");
+    });
+
+    $("#persons").on("input", calculate);
+
+    function calculate() {
+      let persons = $("#persons").val();
+      let total = basePrice * persons;
+      $("#total").text(total);
+    }
+
+    /* VALIDATION */
+    $("#pay").click(function () {
+
+      let cnic = $("#cnic").val();
+      let date = $("#date").val();
+      let persons = $("#persons").val();
+      let account = $("#account").val();
+      let card = $("#card").val();
+
+      let cnicPattern = /^[0-9]{5}-[0-9]{7}-[0-9]{1}$/;
+      let cardPattern = /^[0-9]{16}$/;
+
+      if (!cnicPattern.test(cnic)) {
+        $("#error").text("Invalid CNIC format");
+        return;
+      }
+
+      if (date === "") {
+        $("#error").text("Select a date");
+        return;
+      }
+
+      if (persons < 1) {
+        $("#error").text("Persons must be at least 1");
+        return;
+      }
+
+      if (account.length < 8) {
+        $("#error").text("Invalid Account Number");
+        return;
+      }
+
+      if (!cardPattern.test(card)) {
+        $("#error").text("Card must be 16 digits");
+        return;
+      }
+
+      $("#error").css("color", "green").text("Payment Successful ✅");
+    }); 
+  </script>
+
+  <!-- PAGE LOADER SCRIPT -->
+  <script>
+    // Page loader - hide after 4 seconds
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        const loader = document.getElementById('pageLoader');
+        if (loader) {
+          loader.classList.add('hide');
+          // Remove loader from DOM after animation
+          setTimeout(function () {
+            loader.remove();
+          }, 600);
+        }
+      }, 4000);
+    });
+
+    // Allow clicking loader to skip
+    document.addEventListener('DOMContentLoaded', function () {
+      const loader = document.getElementById('pageLoader');
+      if (loader) {
+        loader.addEventListener('click', function () {
+          this.classList.add('hide');
+          setTimeout(function () {
+            loader.remove();
+          }, 600);
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>
+</body>
+
+</html>
